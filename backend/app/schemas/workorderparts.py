@@ -12,8 +12,9 @@ class WorkOrderParts(BaseModel):
 
 class WorkOrderPartsCreate(BaseModel):
 
-    part_id:  int
-    quantity: int = Field(gt=0, description="Quantity of parts used for the given work order")
+    workorder_id: int
+    part_id:      int
+    quantity:     int = Field(gt=0, description="Quantity of parts used for the given work order")
 
 
 class WorkOrderPartsResponse(BaseModel):
