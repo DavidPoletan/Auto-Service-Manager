@@ -15,7 +15,7 @@ def create_appointment(db: Session, appointment: AppointmentCreate):
         car_id=appointment.car_id,
         appointment_date=appointment.appointment_date,
         status=appointment.status,
-        notes=appointment.notes,
+        notes=appointment.notes
     )
 
     db.add(db_appointment)
@@ -32,7 +32,7 @@ def update_appointment(db: Session, id: int, appointment: AppointmentUpdate):
         return None
 
     for field, value in appointment.model_dump(exclude_unset=True, exclude={"updated_at"}).items():
-            setattr(db_appointment, field, value)
+        setattr(db_appointment, field, value)
     
     db.commit()
     db.refresh(db_appointment)
