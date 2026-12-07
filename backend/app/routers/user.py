@@ -35,7 +35,7 @@ def add_user(user: UserCreate, db: Session = Depends(get_db)):
 
 
 @router.put("/user/{id}", response_model=User)
-def put_user(id: int, user: UserUpdate, Session = Depends(get_db)):
+def put_user(id: int, user: UserUpdate, db: Session = Depends(get_db)):
     updated_user = update_user(db, id, user)
 
     if updated_user is None:
